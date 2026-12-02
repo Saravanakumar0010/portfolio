@@ -1,21 +1,12 @@
-// Send Message via mailto
-  function sendMail() {
-    const name    = document.getElementById('contactName').value.trim();
-    const email   = document.getElementById('contactEmail').value.trim();
-    const subject = document.getElementById('contactSubject').value.trim();
-    const message = document.getElementById('contactMessage').value.trim();
-
-    if (!name || !message) {
-      alert('Please fill in at least your name and message.');
-      return;
-    }
-
-    const to      = 'saravanakumar2001official@gmail.com';
-    const sub     = encodeURIComponent(subject || 'Portfolio Inquiry');
-    const body    = encodeURIComponent(
-      `Hi Saravana,\n\nName: ${name}\nEmail: ${email}\n\n${message}`
-    );
-    window.location.href = `mailto:${to}?subject=${sub}&body=${body}`;
+  // Send submissions to the hosted form endpoint with a useful inbox subject.
+  const contactForm = document.getElementById('contactForm');
+  if (contactForm) {
+    contactForm.addEventListener('submit', () => {
+      const subject = document.getElementById('contactSubject').value.trim();
+      contactForm.elements._subject.value = subject
+        ? `Portfolio inquiry: ${subject}`
+        : 'New portfolio inquiry';
+    });
   }
 
   // Scroll reveal
