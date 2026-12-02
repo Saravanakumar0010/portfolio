@@ -284,6 +284,8 @@
       display: grid; grid-template-columns: auto 1fr auto;
       gap: 0 1.5rem; align-items: start; transition: border-color 0.2s;
     }
+    .edu-card-link { color: inherit; text-decoration: none; }
+    .edu-card-link:focus-visible { outline: 2px solid var(--border2); outline-offset: 4px; }
     .edu-card:hover { border-color: var(--border2); }
     .edu-icon {
       width: 42px; height: 42px; border-radius: 10px;
@@ -293,6 +295,9 @@
     }
     .edu-degree { font-weight: 600; font-size: 0.94rem; color: var(--text); margin-bottom: 3px; }
     .edu-school { color: var(--muted); font-size: 0.84rem; }
+    .edu-location-hint { margin-left: 0.4rem; color: var(--muted2); font-size: 0.72rem; white-space: nowrap; }
+    .edu-card-link:hover .edu-school, .edu-card-link:focus-visible .edu-school { color: var(--text); }
+    .edu-card-link:hover .edu-location-hint, .edu-card-link:focus-visible .edu-location-hint { color: var(--text); }
     .edu-courses { color: var(--muted2); font-size: 0.77rem; margin-top: 4px; }
     .edu-meta { text-align: right; }
     .edu-year { font-size: 0.78rem; color: var(--muted2); white-space: nowrap; }
