@@ -38,23 +38,3 @@
   // Also run right away in case DOMContentLoaded already fired
   document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
 
-  // Photo upload on click
-  const heroPhoto = document.getElementById('heroPhoto');
-  heroPhoto.style.cursor = 'pointer';
-  heroPhoto.addEventListener('click', () => {
-    const input = document.createElement('input');
-    input.type = 'file'; input.accept = 'image/*';
-    input.onchange = e => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        const img = document.createElement('img');
-        img.src = ev.target.result;
-        heroPhoto.innerHTML = '';
-        heroPhoto.appendChild(img);
-      };
-      reader.readAsDataURL(file);
-    };
-    input.click();
-  });
